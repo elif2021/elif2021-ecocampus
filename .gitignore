@@ -1,0 +1,5 @@
+# Ortak ignore kuralları
+node_modules/
+.env
+.DS_Store
+*.log
