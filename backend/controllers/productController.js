@@ -1,9 +1,16 @@
-import { getProducts, createProduct, updateProductById, deleteProductById } from '../models/product.js';
+import { getProducts, getProductById, createProduct, updateProductById, deleteProductById } from '../models/product.js';
 import pool from '../config/db.js';
 export const listProducts = async (req, res) => {
   try {
     const products = await getProducts();
     const isAuthenticated = req.user !== undefined;
+    
+    // Debug log
+    console.log('listProducts çağrıldı');
+    console.log('req.user:', req.user);
+    console.log('isAuthenticated:', isAuthenticated);
+    console.log('Authorization header:', req.headers.authorization);
+    
     // Giriş yapmamışsa description yerine bilgi mesajı dön
     const filteredProducts = isAuthenticated
       ? products
@@ -12,6 +19,18 @@ export const listProducts = async (req, res) => {
           description: 'Giriş yapınca görebilirsiniz.'
         }));
     res.json(filteredProducts);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+export const getProduct = async (req, res) => {
+  try {
+    const product = await getProductById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ error: 'Ürün bulunamadı' });
+    }
+    res.json(product);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

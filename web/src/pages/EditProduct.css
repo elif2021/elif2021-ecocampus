@@ -1,0 +1,75 @@
+.edit-product-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.edit-product-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.edit-error-message {
+  color: red;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #ffe6e6;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.edit-success-message {
+  color: green;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #e6ffe6;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.edit-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-form-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+.edit-form-input,
+.edit-form-select,
+.edit-form-textarea {
+  width: 100%;
+}
+
+.edit-form-textarea {
+  resize: vertical;
+}
+
+.edit-form-help {
+  color: #666;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.edit-form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.edit-form-buttons .contact-btn {
+  flex: 1;
+}
+
+.edit-cancel-btn {
+  background: #666;
+}

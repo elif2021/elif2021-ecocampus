@@ -5,6 +5,11 @@ export const getProducts = async () => {
   return result.rows;
 };
 
+export const getProductById = async (id) => {
+  const result = await pool.query('SELECT * FROM products WHERE id = $1', [id]);
+  return result.rows[0];
+};
+
 export const createProduct = async ({ title, price, description, image_url, user_id, category_id }) => {
   const result = await pool.query(
     'INSERT INTO products (title, price, description, image_url, user_id, category_id) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',

@@ -1,13 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import './login.css';
 
 function Login() {
+  const [searchParams] = useSearchParams();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [username, setUsername] = useState('');
   const [registerMode, setRegisterMode] = useState(false);
   const [registerSuccess, setRegisterSuccess] = useState('');
+
+  useEffect(() => {
+    // URL'de register=true varsa kayıt modunu aç
+    if (searchParams.get('register') === 'true') {
+      setRegisterMode(true);
+    }
+  }, [searchParams]);
 
   const handleLogin = async (e) => {
     e.preventDefault();

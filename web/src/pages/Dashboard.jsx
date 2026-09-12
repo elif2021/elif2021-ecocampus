@@ -36,18 +36,45 @@ function Dashboard() {
   const isLoggedIn = !!localStorage.getItem('token');
 
   useEffect(() => {
+    // Giriş yapmamışsa bilgi-gizli sayfasına yönlendir
+    if (!isLoggedIn) {
+      navigate('/bilgi-gizli');
+      return;
+    }
+
     fetch('http://localhost:5000/api/products', {
       headers: isLoggedIn ? { 'Authorization': 'Bearer ' + localStorage.getItem('token') } : {}
     })
       .then(res => res.json())
       .then(data => {
-        setProducts(data);
+        if (Array.isArray(data)) {
+          setProducts(data);
+        } else {
+          console.error('Products API error:', data);
+          setProducts([]);
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to fetch products:', err);
+        setProducts([]);
         setLoading(false);
       });
     // Kategorileri çek
     fetch('http://localhost:5000/api/categories')
       .then(res => res.json())
-      .then(data => setCategories(data));
+      .then(data => {
+        if (Array.isArray(data)) {
+          setCategories(data);
+        } else {
+          console.error('Categories API error:', data);
+          setCategories([]);
+        }
+      })
+      .catch(err => {
+        console.error('Failed to fetch categories:', err);
+        setCategories([]);
+      });
   }, [isLoggedIn]);
 
   // İlan ekleme formu
@@ -123,6 +150,11 @@ function Dashboard() {
   return (
     <>
       <div className="page-bg">
+        {isLoggedIn && (
+          <div style={{background: '#4CAF50', color: 'white', padding: '10px', textAlign: 'center', marginBottom: '10px'}}>
+            ✓ Giriş yapıldı - Artık tüm ilan bilgilerini görebilir ve ilan ekleyebilirsiniz
+          </div>
+        )}
         <div className="vitrin-box">
           {isLoggedIn && <button className="logout-btn" onClick={handleLogout}>Çıkış Yap</button>}
           <h2>Vitrin</h2>
@@ -150,14 +182,10 @@ function Dashboard() {
                     </>
                   )}
                   <button className="contact-btn" onClick={() => {
-                    if (!isLoggedIn) {
-                      navigate('/bilgi-gizli');
-                    } else {
-                      const desc = typeof product.description === 'undefined' ? '' : product.description;
-                      console.log('Butona tıklandı, description:', desc);
-                      setModalDescription(desc);
-                      setModalOpen(true);
-                    }
+                    const desc = typeof product.description === 'undefined' ? '' : product.description;
+                    console.log('Butona tıklandı, description:', desc);
+                    setModalDescription(desc);
+                    setModalOpen(true);
                   }}>
                     İletişim Bilgisi / Açıklama
                   </button>
